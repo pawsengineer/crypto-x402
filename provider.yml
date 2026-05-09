@@ -1,0 +1,26 @@
+name: crypto-price
+subdomain: crypto-price
+title: 'Crypto Price API'
+description: 'Paid crypto price lookup. Returns price and 24h change for SOL, BTC, ETH.'
+category: data
+version: v1
+routing:
+  type: proxy
+  url: http://127.0.0.1:3000/
+operator:
+  currencies:
+    usd: ['USDC']
+  network: localnet
+  fee_payer: true
+endpoints:
+  - method: GET
+    path: 'price'
+    resource: 'price'
+    description: 'Get crypto price and 24h change.'
+    metering:
+      dimensions:
+        - direction: usage
+          unit: requests
+          scale: 1
+          tiers:
+            - price_usd: 0.01
